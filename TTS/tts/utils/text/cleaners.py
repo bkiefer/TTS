@@ -5,8 +5,6 @@ import re
 
 from anyascii import anyascii
 
-from TTS.tts.utils.text.chinese_mandarin.numbers import replace_numbers_to_characters_in_text
-
 from .english.abbreviations import abbreviations_en
 from .english.number_norm import normalize_numbers as en_normalize_numbers
 from .english.time_norm import expand_time_english
@@ -147,12 +145,6 @@ def portuguese_cleaners(text):
     text = replace_symbols(text, lang="pt")
     text = remove_aux_symbols(text)
     text = collapse_whitespace(text)
-    return text
-
-
-def chinese_mandarin_cleaners(text: str) -> str:
-    """Basic pipeline for chinese"""
-    text = replace_numbers_to_characters_in_text(text)
     return text
 
 
