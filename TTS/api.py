@@ -24,6 +24,7 @@ class TTS(nn.Module):
         vocoder_config_path: str = None,
         progress_bar: bool = True,
         gpu=False,
+        output_prefix: str = None
     ):
         """🐸TTS python interface that allows to load and use the released models.
 
@@ -61,7 +62,7 @@ class TTS(nn.Module):
             gpu (bool, optional): Enable/disable GPU. Some models might be too slow on CPU. Defaults to False.
         """
         super().__init__()
-        self.manager = ModelManager(models_file=self.get_models_file_path(), progress_bar=progress_bar, verbose=False)
+        self.manager = ModelManager(models_file=self.get_models_file_path(), progress_bar=progress_bar, verbose=False, output_prefix=output_prefix)
         self.config = load_config(config_path) if config_path else None
         self.synthesizer = None
         self.voice_converter = None
